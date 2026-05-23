@@ -1,0 +1,119 @@
+/* Styling Environment Setup */
+body {
+    background: radial-gradient(circle at 80% 20%, #a2d2ff, #72b2eb);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Calculator Wrapper Container */
+.Calculator {
+    width: 375px;
+
+    background-color: #121416;
+    border-radius: 40px;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Layout push towards bottom */
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Premium Top Right Glow Effect from Image */
+.Calculator::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -40px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(90, 166, 236, 0.32) 0%, rgba(90, 166, 236, 0) 70%);
+    pointer-events: none;
+}
+
+/* Input Display Box Styling */
+#inputbox {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 54px;
+    font-weight: 500;
+    text-align: right;
+    margin-bottom: 30px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    outline: none;
+    letter-spacing: -1px;
+}
+
+/* Placeholder color styling */
+#inputbox::placeholder {
+    color: #ffffff;
+    opacity: 1;
+}
+
+/* Button Rows Config */
+.Calculator > div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 14px;
+}
+
+.Calculator > div:last-child {
+    margin-bottom: 0;
+}
+
+/* Base Universal Button Design */
+.Calculator button {
+    flex: 1;
+    height: 72px;
+    border: none;
+    border-radius: 20px;
+    font-size: 22px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+    
+    /* Default Number Colors (7, 8, 9, etc.) */
+    background-color: #1e2226;
+    color: #4282b9;
+}
+
+.Calculator button:active {
+    transform: scale(0.95);
+}
+
+/* Row-Specific Styling mapping via targeting text contents */
+
+/* Utility Gray Buttons (AC, DEL, %) */
+.Calculator button:nth-child(1),
+.Calculator div:first-child button:nth-child(2),
+.Calculator div:first-child button:nth-child(3) {
+    background-color: #31363c;
+    color: #838b94;
+}
+
+/* Specific styling override for Extra Operator column (/, *, -, +) */
+.Calculator div button:last-child {
+    background-color: #0b51a0;
+    color: #3299ff;
+    font-size: 26px;
+}
+
+/* Pure Blue Active Equal Button (=) */
+.Calculator div:last-child button:last-child {
+    background-color: #1982f4;
+    color: #ffffff;
+    font-size: 28px;
+}
